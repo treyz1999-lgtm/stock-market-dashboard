@@ -1,0 +1,3544 @@
+{
+  "schemaVersion": 1,
+  "utc": "2026-12-02T18:54:28.317773+00:00",
+  "environment": {
+    "commit": "3992e97fd4744ffa4fade2d82f20e09587d33851",
+    "dirty": true,
+    "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+    "os": "Windows-11-10.0.26200-SP0",
+    "processors": 28,
+    "layer": "in-process ASGI via TestClient, mocked provider; not loopback HTTP or real-provider latency",
+    "dependencies": {
+      "fastapi": "0.139.2",
+      "httpx": "0.28.1",
+      "starlette": "1.3.1",
+      "pydantic": "2.13.4"
+    },
+    "sourceSha256": {
+      "backend\\app\\__init__.py": "1ede5f7dc427594de77c16fca7f78fcd0587cfb335e54e078a88a73096ebee7f",
+      "backend\\app\\core\\__init__.py": "9af037be9ac527c248535a0422fd823e50c54b7b5f5d61ff3bd123321ac52f23",
+      "backend\\app\\core\\config.py": "9b2cc392ecaef2a3184aaa5eeb4a29cd4e831453ccd120edc31546e25c575061",
+      "backend\\app\\main.py": "6c130adfcedd397c9b6ac9f9aa54fcec6264198a95a1a6bccc45f0a0dfa397d6",
+      "backend\\app\\routes\\__init__.py": "ed0657f53ae5594f9a9c50e14780263ab6c9d73ecbae3e9bd1a34bb08d51ba8e",
+      "backend\\app\\routes\\health_router.py": "c3ae97f3bd244dfc42b64974e663287baa8207e2a54951415a0f26ca5c94d078",
+      "backend\\app\\routes\\stocks_router.py": "ddf5b89e801ac8bcab6b9d104a3cbee7ea0186cf60c72592aacf41d874403c99",
+      "backend\\app\\schemas\\__init__.py": "83c49536e492e55f73724fe8f7bf2a35a4a64b637884b969348a58e02436099b",
+      "backend\\app\\schemas\\health.py": "00db8c4f83b2a4f22c545f8cace065056be10a585b954ae0762e5218c948f999",
+      "backend\\app\\schemas\\stocks.py": "44a4ee30c9487b93ca323a4d00b44b56a466a7667ca9898a16a7e67907e5eaff",
+      "backend\\app\\services\\__init__.py": "0aaf77b661028f5fd6976fe2725faaa130b379e280715592eb671f913dee3d92",
+      "backend\\app\\services\\twelve_data.py": "42388f363c8a8abbfd775e9df1d87ed5dfc8cbe9693d20153b55d9de0016ff7e",
+      "backend\\tests\\measure_stock.py": "0bc99791c7988edd42831b192f3a2125ace5cf55878c0df7afbf2fa1e5b8cac5",
+      "backend\\tests\\test_stocks.py": "c66ba78977bfaf74a89292054359524eaf0bcd56194869e507ae33784dde5e9d"
+    }
+  },
+  "checks": [
+    {
+      "name": "search expiry offset -0.001",
+      "passed": true,
+      "kind": "search",
+      "ttl": 300,
+      "secondRequestAt": 299.999,
+      "expectedUpstreamCalls": 1,
+      "upstreamCalls": 1,
+      "statuses": [
+        200,
+        200
+      ]
+    },
+    {
+      "name": "search expiry offset 0",
+      "passed": true,
+      "kind": "search",
+      "ttl": 300,
+      "secondRequestAt": 300,
+      "expectedUpstreamCalls": 2,
+      "upstreamCalls": 2,
+      "statuses": [
+        200,
+        200
+      ]
+    },
+    {
+      "name": "search expiry offset 0.001",
+      "passed": true,
+      "kind": "search",
+      "ttl": 300,
+      "secondRequestAt": 300.001,
+      "expectedUpstreamCalls": 2,
+      "upstreamCalls": 2,
+      "statuses": [
+        200,
+        200
+      ]
+    },
+    {
+      "name": "quote expiry offset -0.001",
+      "passed": true,
+      "kind": "quote",
+      "ttl": 30,
+      "secondRequestAt": 29.999,
+      "expectedUpstreamCalls": 1,
+      "upstreamCalls": 1,
+      "statuses": [
+        200,
+        200
+      ]
+    },
+    {
+      "name": "quote expiry offset 0",
+      "passed": true,
+      "kind": "quote",
+      "ttl": 30,
+      "secondRequestAt": 30,
+      "expectedUpstreamCalls": 2,
+      "upstreamCalls": 2,
+      "statuses": [
+        200,
+        200
+      ]
+    },
+    {
+      "name": "quote expiry offset 0.001",
+      "passed": true,
+      "kind": "quote",
+      "ttl": 30,
+      "secondRequestAt": 30.001,
+      "expectedUpstreamCalls": 2,
+      "upstreamCalls": 2,
+      "statuses": [
+        200,
+        200
+      ]
+    },
+    {
+      "name": "history expiry offset -0.001",
+      "passed": true,
+      "kind": "history",
+      "ttl": 600,
+      "secondRequestAt": 599.999,
+      "expectedUpstreamCalls": 1,
+      "upstreamCalls": 1,
+      "statuses": [
+        200,
+        200
+      ]
+    },
+    {
+      "name": "history expiry offset 0",
+      "passed": true,
+      "kind": "history",
+      "ttl": 600,
+      "secondRequestAt": 600,
+      "expectedUpstreamCalls": 2,
+      "upstreamCalls": 2,
+      "statuses": [
+        200,
+        200
+      ]
+    },
+    {
+      "name": "history expiry offset 0.001",
+      "passed": true,
+      "kind": "history",
+      "ttl": 600,
+      "secondRequestAt": 600.001,
+      "expectedUpstreamCalls": 2,
+      "upstreamCalls": 2,
+      "statuses": [
+        200,
+        200
+      ]
+    },
+    {
+      "name": "search whitespace/case uses same cache key",
+      "passed": true,
+      "calls": [
+        {
+          "path": "/symbol_search",
+          "params": {
+            "symbol": "AAPL",
+            "outputsize": "10"
+          },
+          "clock": 0.0
+        }
+      ]
+    },
+    {
+      "name": "quote whitespace/case uses same cache key",
+      "passed": true,
+      "calls": [
+        {
+          "path": "/quote",
+          "params": {
+            "symbol": "AAPL"
+          },
+          "clock": 0.0
+        }
+      ]
+    },
+    {
+      "name": "history whitespace/case uses same cache key",
+      "passed": true,
+      "calls": [
+        {
+          "path": "/time_series",
+          "params": {
+            "symbol": "AAPL",
+            "interval": "1day",
+            "start_date": "2026-11-02",
+            "end_date": "2026-12-02"
+          },
+          "clock": 0.0
+        }
+      ]
+    },
+    {
+      "name": "six-request workload normal TTL",
+      "passed": true,
+      "upstreamCalls": 3
+    },
+    {
+      "name": "six-request workload zero TTL",
+      "passed": true,
+      "upstreamCalls": 6
+    },
+    {
+      "name": "error then recovery timeout",
+      "passed": true,
+      "statuses": [
+        502,
+        200,
+        200
+      ],
+      "firstBody": {
+        "detail": {
+          "code": "provider_unavailable",
+          "message": "Stock data is temporarily unavailable."
+        }
+      },
+      "upstreamCalls": 2,
+      "expectedStatus": 502
+    },
+    {
+      "name": "error then recovery network",
+      "passed": true,
+      "statuses": [
+        502,
+        200,
+        200
+      ],
+      "firstBody": {
+        "detail": {
+          "code": "provider_unavailable",
+          "message": "Stock data is temporarily unavailable."
+        }
+      },
+      "upstreamCalls": 2,
+      "expectedStatus": 502
+    },
+    {
+      "name": "error then recovery http429",
+      "passed": true,
+      "statuses": [
+        429,
+        200,
+        200
+      ],
+      "firstBody": {
+        "detail": {
+          "code": "provider_rate_limit",
+          "message": "The stock data provider request limit was reached. Try again shortly."
+        }
+      },
+      "upstreamCalls": 2,
+      "expectedStatus": 429
+    },
+    {
+      "name": "error then recovery http500",
+      "passed": true,
+      "statuses": [
+        502,
+        200,
+        200
+      ],
+      "firstBody": {
+        "detail": {
+          "code": "provider_unavailable",
+          "message": "Stock data is temporarily unavailable."
+        }
+      },
+      "upstreamCalls": 2,
+      "expectedStatus": 502
+    },
+    {
+      "name": "error then recovery http200_error429",
+      "passed": true,
+      "statuses": [
+        429,
+        200,
+        200
+      ],
+      "firstBody": {
+        "detail": {
+          "code": "provider_rate_limit",
+          "message": "The stock data provider request limit was reached. Try again shortly."
+        }
+      },
+      "upstreamCalls": 2,
+      "expectedStatus": 429
+    },
+    {
+      "name": "error then recovery http200_error404",
+      "passed": true,
+      "statuses": [
+        404,
+        200,
+        200
+      ],
+      "firstBody": {
+        "detail": {
+          "code": "stock_not_found",
+          "message": "No quote data was found for symbol AAPL."
+        }
+      },
+      "upstreamCalls": 2,
+      "expectedStatus": 404
+    },
+    {
+      "name": "error then recovery invalid_json",
+      "passed": true,
+      "statuses": [
+        502,
+        200,
+        200
+      ],
+      "firstBody": {
+        "detail": {
+          "code": "provider_unavailable",
+          "message": "Stock data is temporarily unavailable."
+        }
+      },
+      "upstreamCalls": 2,
+      "expectedStatus": 502
+    },
+    {
+      "name": "error then recovery nan",
+      "passed": true,
+      "statuses": [
+        502,
+        200,
+        200
+      ],
+      "firstBody": {
+        "detail": {
+          "code": "provider_unavailable",
+          "message": "Stock data is temporarily unavailable."
+        }
+      },
+      "upstreamCalls": 2,
+      "expectedStatus": 502
+    },
+    {
+      "name": "error then recovery infinity",
+      "passed": true,
+      "statuses": [
+        502,
+        200,
+        200
+      ],
+      "firstBody": {
+        "detail": {
+          "code": "provider_unavailable",
+          "message": "Stock data is temporarily unavailable."
+        }
+      },
+      "upstreamCalls": 2,
+      "expectedStatus": 502
+    },
+    {
+      "name": "error then recovery malformed",
+      "passed": true,
+      "statuses": [
+        502,
+        200,
+        200
+      ],
+      "firstBody": {
+        "detail": {
+          "code": "provider_unavailable",
+          "message": "Stock data is temporarily unavailable."
+        }
+      },
+      "upstreamCalls": 2,
+      "expectedStatus": 502
+    },
+    {
+      "name": "empty search result cached intentionally",
+      "passed": true,
+      "upstreamCalls": 1
+    },
+    {
+      "name": "distinct history ranges use separate entries",
+      "passed": true,
+      "calls": [
+        {
+          "path": "/time_series",
+          "params": {
+            "symbol": "AAPL",
+            "interval": "1day",
+            "start_date": "2026-11-25",
+            "end_date": "2026-12-02"
+          },
+          "clock": 0.0
+        },
+        {
+          "path": "/time_series",
+          "params": {
+            "symbol": "AAPL",
+            "interval": "1day",
+            "start_date": "2025-12-02",
+            "end_date": "2026-12-02"
+          },
+          "clock": 0.0
+        },
+        {
+          "path": "/quote",
+          "params": {
+            "symbol": "AAPL"
+          },
+          "clock": 0.0
+        }
+      ]
+    },
+    {
+      "name": "invalid local inputs avoid upstream",
+      "passed": true,
+      "statuses": [
+        422,
+        422
+      ],
+      "upstreamCalls": 0
+    },
+    {
+      "name": "eight cold service requests produce valid results",
+      "passed": true,
+      "layer": "provider service with yielding mock transport",
+      "attempts": 8,
+      "upstreamCalls": 8,
+      "validResults": 8,
+      "limitation": "Observation of uncoalesced misses, not a throughput benchmark."
+    }
+  ],
+  "expiry": [
+    {
+      "kind": "search",
+      "ttl": 300,
+      "secondRequestAt": 299.999,
+      "expectedUpstreamCalls": 1,
+      "upstreamCalls": 1,
+      "statuses": [
+        200,
+        200
+      ]
+    },
+    {
+      "kind": "search",
+      "ttl": 300,
+      "secondRequestAt": 300,
+      "expectedUpstreamCalls": 2,
+      "upstreamCalls": 2,
+      "statuses": [
+        200,
+        200
+      ]
+    },
+    {
+      "kind": "search",
+      "ttl": 300,
+      "secondRequestAt": 300.001,
+      "expectedUpstreamCalls": 2,
+      "upstreamCalls": 2,
+      "statuses": [
+        200,
+        200
+      ]
+    },
+    {
+      "kind": "quote",
+      "ttl": 30,
+      "secondRequestAt": 29.999,
+      "expectedUpstreamCalls": 1,
+      "upstreamCalls": 1,
+      "statuses": [
+        200,
+        200
+      ]
+    },
+    {
+      "kind": "quote",
+      "ttl": 30,
+      "secondRequestAt": 30,
+      "expectedUpstreamCalls": 2,
+      "upstreamCalls": 2,
+      "statuses": [
+        200,
+        200
+      ]
+    },
+    {
+      "kind": "quote",
+      "ttl": 30,
+      "secondRequestAt": 30.001,
+      "expectedUpstreamCalls": 2,
+      "upstreamCalls": 2,
+      "statuses": [
+        200,
+        200
+      ]
+    },
+    {
+      "kind": "history",
+      "ttl": 600,
+      "secondRequestAt": 599.999,
+      "expectedUpstreamCalls": 1,
+      "upstreamCalls": 1,
+      "statuses": [
+        200,
+        200
+      ]
+    },
+    {
+      "kind": "history",
+      "ttl": 600,
+      "secondRequestAt": 600,
+      "expectedUpstreamCalls": 2,
+      "upstreamCalls": 2,
+      "statuses": [
+        200,
+        200
+      ]
+    },
+    {
+      "kind": "history",
+      "ttl": 600,
+      "secondRequestAt": 600.001,
+      "expectedUpstreamCalls": 2,
+      "upstreamCalls": 2,
+      "statuses": [
+        200,
+        200
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8124,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.868,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.6656,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7533,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7475,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.6866,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8085,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8302,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8623,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7802,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.6818,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8114,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.5922,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.934,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 1.1435,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7317,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8953,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8434,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8786,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8928,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.5632,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 1.2047,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.9476,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8595,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8067,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7288,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7841,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7283,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.6955,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7864,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7815,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7222,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7897,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.836,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8567,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8218,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.826,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7199,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.6819,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.5801,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.5303,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.589,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8112,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8784,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7418,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8677,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7067,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8463,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7921,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.6928,
+      "responseBytes": 96,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.4012,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0997,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9973,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9285,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9749,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9367,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0189,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.935,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1977,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.2194,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9528,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.2975,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0096,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0277,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1227,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.5093,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0705,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0545,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.3991,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.3987,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.13,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.3376,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1171,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0131,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.8969,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1371,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.5109,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0116,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1429,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0049,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.2221,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0019,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9518,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0635,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0661,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.2182,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9531,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.002,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1107,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9992,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9572,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0054,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1127,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.8357,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1862,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9895,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9827,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0423,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1045,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "search",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0673,
+      "responseBytes": 96,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8153,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7334,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7166,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8659,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.6081,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.6723,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.652,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8229,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7726,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7393,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7746,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 1.1634,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.6894,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8067,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.6306,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.6559,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7316,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.5971,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.9389,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8205,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.6932,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.6423,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.6434,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.6103,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7432,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8229,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8426,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.734,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8182,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.6751,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 1.1648,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 1.0231,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7771,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8409,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8478,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 1.0144,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8759,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7776,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8671,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 1.262,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8716,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7185,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8213,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.6771,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.6167,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7975,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8267,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.68,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7006,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.9207,
+      "responseBytes": 221,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0837,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.2063,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0397,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.2794,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1598,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0791,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9086,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.2548,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0552,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9012,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.2812,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.8773,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1353,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.2565,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9314,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.8395,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.8427,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9441,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.157,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.3714,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1202,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0243,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9217,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.2095,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0644,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9944,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9602,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9386,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9729,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.8197,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9741,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9961,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0854,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9222,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0886,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0521,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.026,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1742,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1307,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.5357,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1016,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1307,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.039,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1426,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9997,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.2241,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1497,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.6246,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.2528,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "quote",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.346,
+      "responseBytes": 221,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.9316,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8974,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.9541,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8201,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8687,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7078,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7383,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8183,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7842,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8311,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.6912,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.9722,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8455,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.6585,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7938,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7703,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 1.2554,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8408,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8178,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7666,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7958,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8004,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.6833,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7044,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7503,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 1.0009,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 1.1827,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7953,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7907,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7518,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7852,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.84,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8401,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8475,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 1.1572,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8647,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7351,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7499,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.688,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 1.0351,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7357,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7009,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.6497,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8158,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.7868,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.9636,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8194,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.8816,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.9972,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "hit",
+      "status": 200,
+      "milliseconds": 0.857,
+      "responseBytes": 277,
+      "upstreamCalls": 0,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.3826,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.3179,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.2818,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0106,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9471,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9282,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9162,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9414,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9627,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1001,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1831,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9783,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1281,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1446,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.3847,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.2102,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1936,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0301,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0842,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.8884,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1182,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.2857,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.5922,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.037,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0313,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9346,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9711,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1286,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1072,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1114,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.164,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1451,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0001,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1286,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9696,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0237,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.023,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1144,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0931,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0631,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.2598,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0525,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9985,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.4028,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1413,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0008,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.9079,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 0.8718,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.1834,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    },
+    {
+      "kind": "history",
+      "cacheState": "miss",
+      "status": 200,
+      "milliseconds": 1.0313,
+      "responseBytes": 277,
+      "upstreamCalls": 1,
+      "validated": true
+    }
+  ],
+  "limitations": [
+    "Fictional fixtures; no real provider calls, quota, adoption or deployment verification.",
+    "Mock responses do not establish actual typo/fuzzy matching, market coverage or financial accuracy.",
+    "Configured 300/30/600 second TTLs are freshness policies, not measured speedups.",
+    "Frontend debounce/cancellation/rendering and provider network time are not measured."
+  ],
+  "cacheComparison": {
+    "normalTtl": {
+      "sequence": [
+        {
+          "kind": "search",
+          "status": 200,
+          "validated": true
+        },
+        {
+          "kind": "quote",
+          "status": 200,
+          "validated": true
+        },
+        {
+          "kind": "history",
+          "status": 200,
+          "validated": true
+        },
+        {
+          "kind": "search",
+          "status": 200,
+          "validated": true
+        },
+        {
+          "kind": "quote",
+          "status": 200,
+          "validated": true
+        },
+        {
+          "kind": "history",
+          "status": 200,
+          "validated": true
+        }
+      ],
+      "upstreamCalls": 3,
+      "calls": [
+        {
+          "path": "/symbol_search",
+          "params": {
+            "symbol": "AAPL",
+            "outputsize": "10"
+          },
+          "clock": 0.0
+        },
+        {
+          "path": "/quote",
+          "params": {
+            "symbol": "AAPL"
+          },
+          "clock": 0.0
+        },
+        {
+          "path": "/time_series",
+          "params": {
+            "symbol": "AAPL",
+            "interval": "1day",
+            "start_date": "2026-11-02",
+            "end_date": "2026-12-02"
+          },
+          "clock": 0.0
+        }
+      ]
+    },
+    "zeroTtlBaseline": {
+      "sequence": [
+        {
+          "kind": "search",
+          "status": 200,
+          "validated": true
+        },
+        {
+          "kind": "quote",
+          "status": 200,
+          "validated": true
+        },
+        {
+          "kind": "history",
+          "status": 200,
+          "validated": true
+        },
+        {
+          "kind": "search",
+          "status": 200,
+          "validated": true
+        },
+        {
+          "kind": "quote",
+          "status": 200,
+          "validated": true
+        },
+        {
+          "kind": "history",
+          "status": 200,
+          "validated": true
+        }
+      ],
+      "upstreamCalls": 6,
+      "calls": [
+        {
+          "path": "/symbol_search",
+          "params": {
+            "symbol": "AAPL",
+            "outputsize": "10"
+          },
+          "clock": 0.0
+        },
+        {
+          "path": "/quote",
+          "params": {
+            "symbol": "AAPL"
+          },
+          "clock": 0.0
+        },
+        {
+          "path": "/time_series",
+          "params": {
+            "symbol": "AAPL",
+            "interval": "1day",
+            "start_date": "2026-11-02",
+            "end_date": "2026-12-02"
+          },
+          "clock": 0.0
+        },
+        {
+          "path": "/symbol_search",
+          "params": {
+            "symbol": "AAPL",
+            "outputsize": "10"
+          },
+          "clock": 0.0
+        },
+        {
+          "path": "/quote",
+          "params": {
+            "symbol": "AAPL"
+          },
+          "clock": 0.0
+        },
+        {
+          "path": "/time_series",
+          "params": {
+            "symbol": "AAPL",
+            "interval": "1day",
+            "start_date": "2026-11-02",
+            "end_date": "2026-12-02"
+          },
+          "clock": 0.0
+        }
+      ]
+    }
+  },
+  "normalizationExample": {
+    "input": {
+      "meta": {
+        "symbol": "AAPL",
+        "interval": "1day"
+      },
+      "values": [
+        {
+          "datetime": "2024-07-04",
+          "open": "214.00000",
+          "high": "216.00000",
+          "low": "212.50000",
+          "close": "215.50000",
+          "volume": "82000000"
+        },
+        {
+          "datetime": "2024-07-03",
+          "open": "211.00000",
+          "high": "214.20000",
+          "low": "210.10000",
+          "close": "213.49000",
+          "volume": "75000000"
+        }
+      ],
+      "status": "ok"
+    },
+    "output": {
+      "symbol": "AAPL",
+      "range": "1W",
+      "records": [
+        {
+          "timestamp": 1719964800,
+          "date": "2024-07-03",
+          "open": 211.0,
+          "high": 214.2,
+          "low": 210.1,
+          "close": 213.49,
+          "volume": 75000000.0
+        },
+        {
+          "timestamp": 1720051200,
+          "date": "2024-07-04",
+          "open": 214.0,
+          "high": 216.0,
+          "low": 212.5,
+          "close": 215.5,
+          "volume": 82000000.0
+        }
+      ]
+    },
+    "quoteInput": {
+      "symbol": "AAPL",
+      "name": "Apple Inc",
+      "timestamp": 1720000000,
+      "open": "211.00000",
+      "high": "214.20000",
+      "low": "210.10000",
+      "close": "213.49000",
+      "volume": "75000000",
+      "previous_close": "212.24000",
+      "change": "1.25000",
+      "percent_change": "0.58900",
+      "fifty_two_week": {
+        "high": "237.49000",
+        "low": "164.08000"
+      }
+    },
+    "quoteOutput": {
+      "symbol": "AAPL",
+      "current_price": 213.49,
+      "change": 1.25,
+      "percent_change": 0.589,
+      "high": 214.2,
+      "low": 210.1,
+      "open": 211.0,
+      "previous_close": 212.24,
+      "week52_high": 237.49,
+      "week52_low": 164.08,
+      "volume": 75000000,
+      "timestamp": 1720000000
+    }
+  },
+  "timings": {
+    "search_hit": {
+      "attempts": 50,
+      "validatedSuccesses": 50,
+      "failures": 0,
+      "medianMs": 0.7908999999999999,
+      "p95Ms": 0.9476,
+      "untimedWarmupStatus": 200,
+      "upstreamCallsIncludingWarmup": 1
+    },
+    "search_miss": {
+      "attempts": 50,
+      "validatedSuccesses": 50,
+      "failures": 0,
+      "medianMs": 1.059,
+      "p95Ms": 1.4012,
+      "untimedWarmupStatus": 200,
+      "upstreamCallsIncludingWarmup": 51
+    },
+    "quote_hit": {
+      "attempts": 50,
+      "validatedSuccesses": 50,
+      "failures": 0,
+      "medianMs": 0.7758499999999999,
+      "p95Ms": 1.1634,
+      "untimedWarmupStatus": 200,
+      "upstreamCallsIncludingWarmup": 1
+    },
+    "quote_miss": {
+      "attempts": 50,
+      "validatedSuccesses": 50,
+      "failures": 0,
+      "medianMs": 1.0814,
+      "p95Ms": 1.3714,
+      "untimedWarmupStatus": 200,
+      "upstreamCallsIncludingWarmup": 51
+    },
+    "history_hit": {
+      "attempts": 50,
+      "validatedSuccesses": 50,
+      "failures": 0,
+      "medianMs": 0.8168,
+      "p95Ms": 1.1572,
+      "untimedWarmupStatus": 200,
+      "upstreamCallsIncludingWarmup": 1
+    },
+    "history_miss": {
+      "attempts": 50,
+      "validatedSuccesses": 50,
+      "failures": 0,
+      "medianMs": 1.08865,
+      "p95Ms": 1.3847,
+      "untimedWarmupStatus": 200,
+      "upstreamCallsIncludingWarmup": 51
+    }
+  },
+  "concurrentMisses": {
+    "layer": "provider service with yielding mock transport",
+    "attempts": 8,
+    "upstreamCalls": 8,
+    "validResults": 8,
+    "limitation": "Observation of uncoalesced misses, not a throughput benchmark."
+  },
+  "summary": {
+    "checks": 28,
+    "passed": 28,
+    "failed": 0,
+    "timedRequests": 300,
+    "validatedTimingFailures": 0
+  }
+}
